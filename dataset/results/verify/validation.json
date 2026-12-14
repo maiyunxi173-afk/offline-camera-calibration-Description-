@@ -1,0 +1,82 @@
+[
+  {
+    "file": "drone_1280x720_2026-12-14T08-04-09-181Z.png",
+    "output": "dataset/results/verify/drone_1280x720_2026-12-14T08-04-09-181Z_undistorted.png",
+    "corners_found": true,
+    "reprojection_rms_px": 1.337129831314087,
+    "straightness_before_px": 0.2283196896314621,
+    "straightness_after_px": 0.19947102665901184
+  },
+  {
+    "file": "drone_1280x720_2026-12-14T08-38-32-103Z.png",
+    "output": "dataset/results/verify/drone_1280x720_2026-12-14T08-38-32-103Z_undistorted.png",
+    "corners_found": true,
+    "reprojection_rms_px": 0.40238818526268005,
+    "straightness_before_px": 0.23361578583717346,
+    "straightness_after_px": 0.1460307240486145
+  },
+  {
+    "file": "drone_1280x720_2026-12-14T08-38-45-933Z.png",
+    "output": "dataset/results/verify/drone_1280x720_2026-12-14T08-38-45-933Z_undistorted.png",
+    "corners_found": true,
+    "reprojection_rms_px": 0.30052924156188965,
+    "straightness_before_px": 0.1446317583322525,
+    "straightness_after_px": 0.1252562701702118
+  },
+  {
+    "file": "drone_1280x720_2026-12-14T09-03-15-786Z.png",
+    "output": "dataset/results/verify/drone_1280x720_2026-12-14T09-03-15-786Z_undistorted.png",
+    "corners_found": true,
+    "reprojection_rms_px": 0.40006548166275024,
+    "straightness_before_px": 0.45819199085235596,
+    "straightness_after_px": 0.20931768417358398
+  },
+  {
+    "file": "drone_1280x720_2026-12-14T09-03-42-605Z.png",
+    "output": "dataset/results/verify/drone_1280x720_2026-12-14T09-03-42-605Z_undistorted.png",
+    "corners_found": true,
+    "reprojection_rms_px": 0.3532339930534363,
+    "straightness_before_px": 0.399275004863739,
+    "straightness_after_px": 0.17125406861305237
+  },
+  {
+    "file": "drone_1280x720_2026-12-14T09-04-03-819Z.png",
+    "output": "dataset/results/verify/drone_1280x720_2026-12-14T09-04-03-819Z_undistorted.png",
+    "corners_found": true,
+    "reprojection_rms_px": 0.33623021841049194,
+    "straightness_before_px": 0.39964866638183594,
+    "straightness_after_px": 0.1791902333498001
+  },
+  {
+    "file": "drone_1280x720_2026-12-14T09-04-09-247Z.png",
+    "output": "dataset/results/verify/drone_1280x720_2026-12-14T09-04-09-247Z_undistorted.png",
+    "corners_found": true,
+    "reprojection_rms_px": 0.32987698912620544,
+    "straightness_before_px": 0.32849830389022827,
+    "straightness_after_px": 0.15063390135765076
+  },
+  {
+    "file": "drone_1280x720_2026-12-14T09-04-15-624Z.png",
+    "output": "dataset/results/verify/drone_1280x720_2026-12-14T09-04-15-624Z_undistorted.png",
+    "corners_found": true,
+    "reprojection_rms_px": 0.3404909074306488,
+    "straightness_before_px": 0.35024383664131165,
+    "straightness_after_px": 0.17035672068595886
+  },
+  {
+    "file": "drone_1280x720_2026-12-14T09-04-27-169Z.png",
+    "output": "dataset/results/verify/drone_1280x720_2026-12-14T09-04-27-169Z_undistorted.png",
+    "corners_found": true,
+    "reprojection_rms_px": 0.39879316091537476,
+    "straightness_before_px": 0.38512155413627625,
+    "straightness_after_px": 0.20295748114585876
+  },
+  {
+    "file": "drone_1280x720_2026-12-14T09-04-54-524Z.png",
+    "output": "dataset/results/verify/drone_1280x720_2026-12-14T09-04-54-524Z_undistorted.png",
+    "corners_found": true,
+    "reprojection_rms_px": 0.24104145169258118,
+    "straightness_before_px": 0.23420412838459015,
+    "straightness_after_px": 0.08242137730121613
+  }
+]

@@ -1,4 +1,5 @@
 import argparse
+import json
 from pathlib import Path
 
 import cv2
@@ -32,6 +33,7 @@ def main():
                         metavar=("COLS", "ROWS"), help="内部角点列数和行数")
     parser.add_argument("--square-size", type=float, default=SQUARE_SIZE,
                         help="方格边长，单位为米")
+    parser.add_argument("--exclude", nargs="*", default=[], help="明确排除的图片文件名，原图保留")
     args = parser.parse_args()
 
     if any(value < 2 for value in args.pattern):
@@ -50,7 +52,13 @@ def main():
                    if path.suffix.lower() in {".png", ".jpg", ".jpeg"})
     if not paths:
         raise SystemExit(f"没有找到标定图像：{args.images}")
+    unknown = set(args.exclude) - {p.name for p in paths}
+    if unknown:
+        parser.error(f"排除文件不存在：{sorted(unknown)}")
     for path in paths:
+        if path.name in args.exclude:
+            print(f"明确排除：{path.name}")
+            continue
         gray = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
         if gray is None:
             raise SystemExit(f"无法读取图像：{path}")
@@ -69,7 +77,7 @@ def main():
     if len(image_points) < 3:
         raise SystemExit(f"只检测到 {len(image_points)} 张有效图像，至少需要 3 张才能运行标定。")
 
-    rms, camera_matrix, distortion, _, _ = cv2.calibrateCamera(
+    rms, camera_matrix, distortion, _, _, intrinsic_std, _, per_view = cv2.calibrateCameraExtended(
         [board] * len(image_points), image_points, image_size, None, None
     )
     if not np.isfinite(rms) or not np.isfinite(camera_matrix).all() or not np.isfinite(distortion).all():
@@ -86,6 +94,21 @@ def main():
     output.write("D", distortion)
     output.write("rms_reprojection_error_px", rms)
     output.release()
+    report = {
+        "image_width": image_size[0], "image_height": image_size[1],
+        "checkerboard_cols": cols, "checkerboard_rows": rows,
+        "square_size_m": args.square_size, "images_used": len(image_points),
+        "K": camera_matrix.tolist(), "D": distortion.ravel().tolist(),
+        "rms_reprojection_error_px": rms,
+        "intrinsic_standard_deviations": intrinsic_std.ravel().tolist(),
+        "excluded": args.exclude,
+        "per_image": [{"file": p.name, "rms_px": float(e),
+                       "board_center_normalized": (c.reshape(-1, 2).mean(0) / image_size).tolist()}
+                      for p, e, c in zip(used_paths, per_view.ravel(), image_points)]
+    }
+    args.output.with_suffix(".json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    for item in sorted(report["per_image"], key=lambda x: -x["rms_px"])[:5]:
+        print(f"逐图误差：{item['rms_px']:.4f} px {item['file']}")
 
     print(f"有效图像：{len(image_points)}/{len(paths)}，分辨率：{image_size[0]}×{image_size[1]}")
     print("参与标定：" + ", ".join(path.name for path in used_paths))
